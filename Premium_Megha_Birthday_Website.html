@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Megha ✨</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+body{
+height:100vh;overflow:hidden;
+background:linear-gradient(135deg,#ff9ecf,#ffd6ea,#d9c5ff);
+display:flex;justify-content:center;align-items:center;
+color:white;
+}
+.page{
+display:none;width:92%;max-width:620px;
+padding:35px;border-radius:28px;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(18px);
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+text-align:center;
+animation:fade .8s;
+}
+.active{display:block}
+h1,h2{margin-bottom:15px}
+p{line-height:1.9}
+button{
+margin-top:22px;padding:13px 26px;
+border:none;border-radius:999px;
+font-weight:bold;cursor:pointer;
+}
+.heart{position:absolute;font-size:22px;animation:float 8s linear infinite}
+@keyframes float{
+from{transform:translateY(100vh);opacity:1}
+to{transform:translateY(-120px);opacity:0}
+}
+@keyframes fade{
+from{opacity:0;transform:translateY(25px)}
+to{opacity:1;transform:translateY(0)}
+}
+.signature{
+margin-top:24px;
+font-size:1.1rem;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="page active" id="p1">
+<h1>🎂 Happy Birthday Megha ✨</h1>
+<p>
+Today isn't just another day.<br>
+It's a celebration of someone truly wonderful. 🌸
+<br><br>
+May your smile stay bright, your dreams stay big,
+and your happiness grow a little more every day. 💖
+</p>
+<button onclick="start()">🎵 Begin The Surprise</button>
+</div>
+
+<div class="page" id="p2">
+<h2>💌 A Little Birthday Letter</h2>
+<p>
+Wishing you endless laughter, beautiful memories,
+and countless moments that make your heart happy. ✨
+<br><br>
+You have a way of making ordinary days feel special,
+and that's something rare and beautiful. 🌷
+</p>
+<button onclick="showPage(3)">Continue ➜</button>
+</div>
+
+<div class="page" id="p3">
+<h2>🌸 A Small Thought For You</h2>
+<p>
+Some people leave a little happiness wherever they go.
+<br><br>
+Keep being yourself, keep smiling,
+and keep shining in your own unique way. 💕
+<br><br>
+The world becomes a little brighter because you're in it. ✨
+</p>
+<button onclick="showPage(4)">Final Surprise 🎁</button>
+</div>
+
+<div class="page" id="p4">
+<h1>🎉 Happy Birthday Megha 🎉</h1>
+<p>
+May this year bring you everything you've been hoping for,
+and even more beautiful surprises than you can imagine. 🌸✨
+<br><br>
+Enjoy your special day, create wonderful memories,
+and never forget how amazing you are. 💖
+</p>
+
+<div class="signature">
+🌷 tmr chotu r theke tmke 😋
+</div>
+</div>
+
+<script>
+let ctx;
+
+function showPage(n){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ document.getElementById('p'+n).classList.add('active');
+}
+
+function start(){
+ playMusic();
+ showPage(2);
+}
+
+function playMusic(){
+ if(ctx) return;
+ ctx=new (window.AudioContext||window.webkitAudioContext)();
+ const notes=[523,523,587,523,698,659,523,523,587,523,784,698];
+ notes.forEach((f,i)=>{
+   setTimeout(()=>{
+      const o=ctx.createOscillator();
+      const g=ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.frequency.value=f;
+      g.gain.value=0.08;
+      o.start();
+      g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.45);
+      o.stop(ctx.currentTime+0.45);
+   },i*500);
+ });
+}
+
+function heart(){
+ const h=document.createElement('div');
+ h.className='heart';
+ h.innerHTML=['💖','💕','🌸','✨','🤍'][Math.floor(Math.random()*5)];
+ h.style.left=Math.random()*100+'vw';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),8000);
+}
+setInterval(heart,250);
+</script>
+
+</body>
+</html>
